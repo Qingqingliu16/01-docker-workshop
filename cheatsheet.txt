@@ -1,0 +1,68 @@
+
+
+---------------------
+## Method A: create a “clean” run container (auto-delete when you exit):
+
+docker run --rm -it ubuntu
+
+## A.1 set up container
+apt update
+apt install -y python3 python3-pip
+python3 --version
+python3 -V
+
+-------------------------------------------------------
+# Method B --
+docker run --rm -it --entrypoint bash python:3.13
+
+-----------------------------------------------------
+## check what container is inside the docker:
+docker ps -a
+## show all the container id
+docker ps -aq
+
+## run the exit container:
+
+docker start -ai f4ed8b4e6305
+
+## Exist container
+Exist
+
+## Delete a container
+docker rm f4ed8b4e6305    -- delete specific one
+docker rm `docker ps -aq`  --delete all
+
+------------------------------------------------
+## mouted a volume: the file created is only on host, we need to mounted so it will copy into container
+
+docker run -v $(pwd):/work ubuntu
+
+## now: host: file1.txt
+## after mounted: container: /work/file1.txt
+
+--------------------------------------------------
+## create a empty file if it not exit (linux)
+touch file1.txt
+
+## write "hello from host" into file1.txt
+echo "hello from host" > file1.txt
+
+## prints the content of file1.txt to the terminal.
+cat file1.txt
+
+
+| Command          | Meaning               |
+| ---------------- | --------------------- |
+| `touch file.txt` | Make sure file exists |
+| `cat file.txt`   | Show file content     |
+| `>`              | overwrite file        |
+| `>>`             | append to file        |
+
+##
+python script.py
+
+## It tells the Python interpreter to:open script.py, read the code top to bottom, and execute it
+
+
+
+
