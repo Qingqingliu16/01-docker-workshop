@@ -79,7 +79,8 @@ python script.py
 # Stop the termial running
 Control + C
 
-#
+# it will not disapper in the codespaces but if I want to save it in github I need commit
+git status
 
 
 
